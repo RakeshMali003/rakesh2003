@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Rakesh Mali — Web Development Portfolio</title>
+    <meta name="description" content="Explore the portfolio of Rakesh Mali — web development projects including ERP systems, SaaS platforms, event management, and more.">
+    <meta name="author" content="Rakesh Mali">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans:['Outfit','sans-serif'], display:['Syne','sans-serif'], mono:['Space Grotesk','monospace'] }, colors: { lightBg:'#f8f9fa', panelBg:'#ffffff', textDark:'#0f172a', textMuted:'#475569', orangeAccent:'#ff5e3a', orangeHover:'#e04c2b' } } }
+        }
+    </script>
+
+    <style>
+        body { margin:0; background-color:#f8f9fa; color:#0f172a; font-family:'Outfit',sans-serif; overflow-x:hidden; }
+        ::selection { background-color:#ff5e3a; color:#ffffff; }
+        ::-webkit-scrollbar{width:8px;} ::-webkit-scrollbar-track{background:#f8f9fa;} ::-webkit-scrollbar-thumb{background:rgba(15,23,42,0.1);border-radius:4px;} ::-webkit-scrollbar-thumb:hover{background:#ff5e3a;}
+        .project-list-card{transition:all 0.4s cubic-bezier(0.16,1,0.3,1);}
+        .project-list-card:hover{transform:translateX(8px); background:rgba(255,255,255,0.8); box-shadow:0 10px 30px -10px rgba(15,23,42,0.05); border-color:rgba(255,94,58,0.2);}
+    </style>
+
+    <!-- Dark Mode Init -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body className="bg-lightBg dark:bg-[#050505] text-textDark dark:text-white transition-colors duration-300">
+    <div id="root"></div>
+
+        <!-- Shared Nav, Footer, Cursor & Scroll Progress -->
+    <script src="shared_components.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion } = window.Motion;
+
+        const App = () => {
+            const { CustomCursor, ScrollProgress, Nav, Footer } = window.SharedComponents;
+            const { motion, AnimatePresence } = window.Motion;
+
+            const projects = [
+                { id:"shiv-shakti", title:"Shiv Shakti Hostel", category:"UI Development", desc:"Leading the UI design and development process for Elinic. Ensuring a modern, intuitive, and responsive interface.", stack:["React.js","In Progress","2025"], imgId:"1588872657578-7efd1f1555ed" },
+                { id:"lucky-event", title:"Lucky Event Management Platform", category:"Wedding Solutions", desc:"An elegant interactive event system mapping venues, caterers, and decorators. Built with responsive layouts and conversion-optimized flow parameters.", stack:["HTML/CSS/JS","Figma Design"], imgId:"1519741497674-4e7e7e5e7e7e" },
+                { id:"attellia-ai", title:"Attellia Enterprise AI Interface", category:"AI & Automations", desc:"Advanced landing pages and workspace diagnostics for business machine learning models. Built using Framer-style component architectures and smooth canvas visuals.", stack:["React.js","Tailwind CSS"], imgId:"1677442136019-21780ecad995" },
+                { id:"prime-bank", title:"Prime Bank Administrative Suite", category:"Fintech Security", desc:"Secure enterprise dashboard offering secure transaction logs, role-based panel control, and AES encryption pipelines.", stack:["PHP / MySQL","AES Encryption"], imgId:"1554260924-28d7e443b707" },
+                { id:"joshi-electronics", title:"Joshi Electronics Store", category:"E-Commerce Platform", desc:"Feature-rich product catalog with dynamic filtering, wishlist, and order management. Built with PHP backend and responsive modern frontend.", stack:["PHP","MySQL","JS"], imgId:"1491553895911-0055eca6402d" },
+                { id:"medcare-erp", title:"MedCare Healthcare ERP", category:"Healthcare Systems", desc:"A full-stack Healthcare ERP system with modules for Admin, Doctor, Patient, Clinic, Laboratory, and Appointment Management.", stack:["React.js","Node.js","PostgreSQL"], imgId:"1576091160399-112ba8d25d1d" }
+            ];
+
+            const [activeProject, setActiveProject] = useState(projects[0]);
+
+            return (
+                <div className="relative antialiased bg-lightBg dark:bg-[#050505]">
+                    <CustomCursor />
+                    <ScrollProgress />
+                    <Nav activePage="projects" />
+
+                    {/* Interactive Gallery Layout */}
+                    <section className="relative w-full max-w-[1500px] mx-auto flex flex-col md:flex-row pt-24 md:pt-0">
+                        
+                        {/* LEFT COLUMN: Sticky Preview */}
+                        <div className="w-full md:w-[55%] lg:w-[60%] md:h-[calc(100vh-50px)] md:sticky md:top-[50px] flex flex-col justify-center p-4 md:p-8 lg:p-12 border-b md:border-b-0 md:border-r border-black/5 dark:border-white/5 bg-lightBg dark:bg-[#050505] z-10 h-[60vh] shrink-0">
+                            <AnimatePresence mode="wait">
+                                <motion.div 
+                                    key={activeProject.id}
+                                    initial={{ opacity: 0, scale: 0.98, filter: 'blur(10px)' }}
+                                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                                    exit={{ opacity: 0, scale: 1.02, filter: 'blur(10px)' }}
+                                    transition={{ duration: 0.4, ease: "easeOut" }}
+                                    className="relative w-full h-full flex flex-col justify-end rounded-[2.5rem] overflow-hidden shadow-2xl border border-black/5 dark:border-white/5 group"
+                                >
+                                    <div className="absolute inset-0">
+                                        <div className="absolute inset-0 bg-gradient-to-t from-textDark/90 via-textDark/30 to-transparent z-10"></div>
+                                        <img src={`https://images.unsplash.com/photo-${activeProject.imgId}?auto=format&fit=crop&w=1200&q=80`} className="w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105" alt={activeProject.title} />
+                                    </div>
+                                    
+                                    <div className="relative z-20 p-8 md:p-12 lg:p-16">
+                                        <span className="text-[10px] md:text-xs font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-4 shadow-sm">
+                                            {activeProject.category}
+                                        </span>
+                                        <h2 className="text-4xl md:text-5xl lg:text-[4rem] font-black font-display text-white leading-tight mb-6 tracking-tight">
+                                            {activeProject.title}
+                                        </h2>
+                                        <p className="text-white/90 text-sm md:text-base font-mono leading-relaxed max-w-xl mb-8 line-clamp-2 md:line-clamp-none drop-shadow-md">
+                                            {activeProject.desc}
+                                        </p>
+                                        <div className="flex flex-wrap gap-2 mb-10">
+                                            {activeProject.stack.map((t, i) => (
+                                                <span key={i} className="px-4 py-2 bg-white dark:bg-[#0b0c10]/20 backdrop-blur-md text-white text-[10px] md:text-[11px] font-mono font-bold uppercase tracking-wider rounded-xl border border-white/20 shadow-sm">
+                                                    {t}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <a href={`project_detail.html?id=${activeProject.id}`}
+                                            className="inline-flex items-center gap-3 px-8 py-4 bg-white dark:bg-[#0b0c10] hover:bg-orangeAccent text-textDark dark:text-white hover:text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-colors shadow-xl group/btn">
+                                            View Case Study 
+                                            <i className="fa-solid fa-arrow-right -rotate-45 group-hover/btn:rotate-0 transition-transform duration-300"></i>
+                                        </a>
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+
+                        {/* RIGHT COLUMN: Scrolling List */}
+                        <div className="w-full md:w-[45%] lg:w-[40%] flex flex-col gap-6 p-4 md:p-8 lg:p-12 md:py-[20vh] relative z-20 bg-lightBg dark:bg-[#050505] md:bg-transparent">
+                            <div className="mb-8 md:mb-16">
+                                <motion.span initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-4">/Selected Works</motion.span>
+                                <motion.h1 initial={{ opacity:0, y:30 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }}
+                                    className="text-4xl md:text-6xl font-black font-display text-textDark dark:text-white tracking-tight leading-none mb-6">
+                                    Projects <br/>Archive
+                                </motion.h1>
+                                <motion.p initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.2 }}
+                                    className="text-textMuted dark:text-white/60 font-mono text-sm leading-relaxed max-w-sm">
+                                    Scroll and hover over the projects below to instantly preview their details.
+                                </motion.p>
+                            </div>
+
+                            {projects.map((project, i) => (
+                                <motion.div 
+                                    key={project.id}
+                                    initial={{ opacity: 0, x: 20 }}
+                                    whileInView={{ opacity: 1, x: 0 }}
+                                    transition={{ duration: 0.4, delay: i * 0.05 }}
+                                    viewport={{ margin: "-10%" }}
+                                    onMouseEnter={() => setActiveProject(project)}
+                                    onClick={() => window.location.href = `project_detail.html?id=${project.id}`}
+                                    className={`project-list-card flex items-center gap-4 md:gap-6 p-4 rounded-2xl cursor-pointer border ${activeProject.id === project.id ? 'bg-white dark:bg-[#0b0c10] border-orangeAccent/30 shadow-[0_10px_40px_-10px_rgba(255,94,58,0.15)] scale-[1.02]' : 'bg-transparent border-transparent hover:border-black/5 dark:border-white/5'}`}
+                                >
+                                    <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl overflow-hidden shrink-0 shadow-inner bg-gray-100 relative">
+                                        {activeProject.id === project.id && (
+                                            <div className="absolute inset-0 border-2 border-orangeAccent rounded-xl z-10 pointer-events-none"></div>
+                                        )}
+                                        <img src={`https://images.unsplash.com/photo-${project.imgId}?auto=format&fit=crop&w=200&q=80`} className="w-full h-full object-cover" alt={project.title} />
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                        <span className="text-[9px] font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-1 truncate">
+                                            {String(i + 1).padStart(2, '0')} — {project.category}
+                                        </span>
+                                        <h3 className={`text-lg md:text-xl font-bold font-display leading-tight truncate transition-colors ${activeProject.id === project.id ? 'text-orangeAccent' : 'text-textDark dark:text-white'}`}>
+                                            {project.title}
+                                        </h3>
+                                    </div>
+                                    <div className={`shrink-0 w-10 h-10 flex items-center justify-center rounded-full transition-colors border ${activeProject.id === project.id ? 'bg-orangeAccent text-white border-orangeAccent' : 'bg-lightBg dark:bg-[#050505] border-black/5 dark:border-white/5 text-textMuted dark:text-white/60'}`}>
+                                        <i className="fa-solid fa-arrow-right -rotate-45 text-sm"></i>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+
+                    </section>
+
+                    {/* CTA */}
+                    <section className="relative min-h-[60vh] w-full bg-white dark:bg-[#0b0c10] flex flex-col items-center justify-center text-center p-8 border-t border-black/5 dark:border-white/5">
+                        <h2 className="text-4xl md:text-6xl lg:text-7xl font-black font-display text-textDark dark:text-white mb-6 leading-tight max-w-3xl">Ready to start your next big project?</h2>
+                        <p className="text-textMuted dark:text-white/60 font-mono text-sm md:text-base mb-10 max-w-xl">Let's build something great together. Book a free strategy call to discuss your vision.</p>
+                        <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-10 py-5 bg-textDark hover:bg-orangeAccent text-white font-mono font-bold uppercase rounded-xl transition-colors tracking-wider shadow-2xl">
+                            Book a Call ↗
+                        </a>
+                    </section>
+
+                    <div className="relative bg-white dark:bg-[#0b0c10]">
+                        <Footer />
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Rakesh Mali — Get In Touch</title>
+    <meta name="description" content="Get in touch with Rakesh Mali for web development projects, B2B collaborations, or freelance inquiries.">
+    <meta name="author" content="Rakesh Mali">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily:{sans:['Outfit','sans-serif'],display:['Syne','sans-serif'],mono:['Space Grotesk','monospace']}, colors:{lightBg:'#f8f9fa',panelBg:'#ffffff',textDark:'#0f172a',textMuted:'#475569',orangeAccent:'#ff5e3a',orangeHover:'#e04c2b'} } }
+        }
+    </script>
+
+    <style>
+        body{margin:0;background-color:#f8f9fa;color:#0f172a;font-family:'Outfit',sans-serif;overflow-x:hidden;}
+        ::selection{background-color:#ff5e3a;color:#ffffff;}
+        ::-webkit-scrollbar{width:8px;} ::-webkit-scrollbar-track{background:#f8f9fa;} ::-webkit-scrollbar-thumb{background:rgba(15,23,42,0.1);border-radius:4px;} ::-webkit-scrollbar-thumb:hover{background:#ff5e3a;}
+        .bento-card{background:#ffffff;border:1px solid rgba(15,23,42,0.05);box-shadow:0 4px 20px -2px rgba(15,23,42,0.02);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);}
+        .bento-card:hover{border-color:rgba(255,94,58,0.2);box-shadow:0 10px 30px -10px rgba(255,94,58,0.08);}
+        input,textarea{outline:none;} input:focus,textarea:focus{border-color:#ff5e3a !important;}
+    </style>
+
+    <!-- Dark Mode Init -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body className="bg-lightBg dark:bg-[#050505] text-textDark dark:text-white transition-colors duration-300">
+    <div id="root"></div>
+
+        <!-- Shared Nav, Footer, Cursor & Scroll Progress -->
+    <script src="shared_components.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion } = window.Motion;
+
+        const App = () => {
+            const { CustomCursor, ScrollProgress, Nav, Footer } = window.SharedComponents;
+            const [form, setForm] = useState({ name: '', email: '', budget: '', message: '' });
+            const [sent, setSent] = useState(false);
+
+            const handleChange = (e) => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                const mailtoUrl = `mailto:rakeshmali46529@gmail.com?subject=Project Inquiry from ${form.name}&body=Name: ${form.name}%0AEmail: ${form.email}%0ABudget: ${form.budget}%0A%0AMessage:%0A${form.message}`;
+                window.open(mailtoUrl);
+                setSent(true);
+            };
+
+            const channels = [
+                { icon: "fa-envelope", label: "Email", value: "rakeshmali46529@gmail.com", link: "mailto:rakeshmali46529@gmail.com" },
+                { icon: "fa-brands fa-linkedin", label: "LinkedIn", value: "/in/rakeshmali1303", link: "https://www.linkedin.com/in/rakeshmali1303/" },
+                { icon: "fa-brands fa-github", label: "GitHub", value: "RakeshMali003", link: "https://github.com/RakeshMali003" },
+                { icon: "fa-calendar", label: "Book a Call", value: "30-min Strategy Session", link: window.CALENDLY_LINK },
+            ];
+
+            return (
+                <div className="relative antialiased">
+                    <CustomCursor />
+                    <ScrollProgress />
+                    <Nav activePage="contact" />
+
+                    {/* Hero */}
+                    <section className="relative pt-36 pb-16 px-4 md:px-8 max-w-7xl mx-auto text-left border-b border-black/5 dark:border-white/5">
+                        <motion.span initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-4">/Get In Touch</motion.span>
+                        <motion.h1 initial={{ opacity:0, y:30 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }}
+                            className="text-4xl md:text-6xl lg:text-7xl font-black font-display text-textDark dark:text-white tracking-tight leading-none mb-6">
+                            Let's Build<br/>Something Great.
+                        </motion.h1>
+                        <motion.p initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.2 }}
+                            className="text-textMuted dark:text-white/60 font-mono text-sm max-w-xl leading-relaxed">
+                            Have a project idea? Want to collaborate? Fill in the form or reach out directly through any of the channels below.
+                        </motion.p>
+                    </section>
+
+                    {/* Contact Layout */}
+                    <section className="py-20 px-4 md:px-8 max-w-7xl mx-auto text-left">
+                        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+
+                            {/* Left: Contact Channels */}
+                            <div className="lg:col-span-2 space-y-4">
+                                <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-6">/Contact Channels</span>
+                                {channels.map((c, i) => (
+                                    <motion.a key={i} href={c.link} target="_blank" rel="noopener noreferrer"
+                                        initial={{ opacity:0, x:-20 }} whileInView={{ opacity:1, x:0 }} transition={{ delay: i*0.1 }}
+                                        className="bento-card flex items-center gap-4 p-5 rounded-2xl hover:border-orangeAccent/50 group">
+                                        <div className="w-10 h-10 rounded-xl bg-orangeAccent/10 flex items-center justify-center text-orangeAccent group-hover:bg-orangeAccent group-hover:text-white transition-colors shrink-0">
+                                            <i className={`${c.icon} text-sm`}></i>
+                                        </div>
+                                        <div>
+                                            <div className="text-[9px] font-mono text-textMuted dark:text-white/60 uppercase tracking-widest mb-0.5">{c.label}</div>
+                                            <div className="text-sm font-bold font-display text-textDark dark:text-white">{c.value}</div>
+                                        </div>
+                                    </motion.a>
+                                ))}
+
+                                {/* Freelance Platforms */}
+                                <div className="bento-card p-6 rounded-2xl mt-6">
+                                    <span className="text-[9px] font-mono text-textMuted dark:text-white/60 uppercase tracking-widest block mb-4">Also find me on</span>
+                                    <div className="flex flex-wrap gap-3">
+                                        {[
+                                            { label: "Fiverr", url: "https://www.fiverr.com/rakesh_intech?public_mode=true" },
+                                            { label: "Freelancer", url: "https://www.freelancer.in/u/rakeshintech1303" },
+                                            { label: "Contra", url: "https://contra.com/rakesh_mali_omtu97to?r=rakesh_mali_omtu97to" }
+                                        ].map((p, i) => (
+                                            <a key={i} href={p.url} target="_blank" rel="noopener noreferrer"
+                                                className="px-4 py-2 bg-textDark/5 hover:bg-orangeAccent hover:text-white text-textDark dark:text-white text-[10px] font-mono font-bold uppercase rounded-lg transition-colors border border-black/5 dark:border-white/5">
+                                                {p.label} ↗
+                                            </a>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Right: Contact Form */}
+                            <div className="lg:col-span-3">
+                                <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-6">/Send A Message</span>
+                                {sent ? (
+                                    <motion.div initial={{ opacity:0, scale:0.9 }} animate={{ opacity:1, scale:1 }}
+                                        className="bento-card p-10 rounded-[2rem] text-center">
+                                        <div className="w-16 h-16 rounded-full bg-orangeAccent/10 flex items-center justify-center text-orangeAccent text-2xl mx-auto mb-4"><i className="fa-solid fa-check"></i></div>
+                                        <h3 className="text-2xl font-bold font-display text-textDark dark:text-white mb-2">Message Sent!</h3>
+                                        <p className="text-textMuted dark:text-white/60 font-mono text-sm">Your email client has opened. I'll respond within 24 hours.</p>
+                                    </motion.div>
+                                ) : (
+                                    <form onSubmit={handleSubmit} className="bento-card p-8 md:p-10 rounded-[2rem] space-y-5">
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                            <div>
+                                                <label className="text-[9px] font-mono text-textMuted dark:text-white/60 uppercase tracking-widest block mb-2">Your Name *</label>
+                                                <input type="text" name="name" required value={form.name} onChange={handleChange}
+                                                    className="w-full px-4 py-3 bg-lightBg dark:bg-[#050505] border border-black/5 dark:border-white/5 rounded-xl text-textDark dark:text-white text-sm font-mono focus:border-orangeAccent transition-colors"
+                                                    placeholder="Rahul Sharma" />
+                                            </div>
+                                            <div>
+                                                <label className="text-[9px] font-mono text-textMuted dark:text-white/60 uppercase tracking-widest block mb-2">Email Address *</label>
+                                                <input type="email" name="email" required value={form.email} onChange={handleChange}
+                                                    className="w-full px-4 py-3 bg-lightBg dark:bg-[#050505] border border-black/5 dark:border-white/5 rounded-xl text-textDark dark:text-white text-sm font-mono focus:border-orangeAccent transition-colors"
+                                                    placeholder="rahul@company.com" />
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label className="text-[9px] font-mono text-textMuted dark:text-white/60 uppercase tracking-widest block mb-2">Project Budget</label>
+                                            <select name="budget" value={form.budget} onChange={handleChange}
+                                                className="w-full px-4 py-3 bg-lightBg dark:bg-[#050505] border border-black/5 dark:border-white/5 rounded-xl text-textDark dark:text-white text-sm font-mono focus:border-orangeAccent transition-colors">
+                                                <option value="">Select a budget range</option>
+                                                <option>₹4,000 - ₹9,000 (Starter)</option>
+                                                <option>₹9,000 - ₹14,499 (Business)</option>
+                                                <option>₹14,499+ (Premium Pro)</option>
+                                                <option>Custom / Let's discuss</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label className="text-[9px] font-mono text-textMuted dark:text-white/60 uppercase tracking-widest block mb-2">Tell Me About Your Project *</label>
+                                            <textarea name="message" required rows={5} value={form.message} onChange={handleChange}
+                                                className="w-full px-4 py-3 bg-lightBg dark:bg-[#050505] border border-black/5 dark:border-white/5 rounded-xl text-textDark dark:text-white text-sm font-mono focus:border-orangeAccent transition-colors resize-none"
+                                                placeholder="Describe your project, goals, and timeline..."></textarea>
+                                        </div>
+                                        <button type="submit"
+                                            className="w-full py-4 bg-textDark hover:bg-orangeAccent text-white text-xs font-mono font-bold uppercase rounded-xl transition-colors tracking-wider flex items-center justify-center gap-2">
+                                            Send Message <i className="fa-solid fa-paper-plane text-xs"></i>
+                                        </button>
+                                    </form>
+                                )}
+                            </div>
+                        </div>
+                    </section>
+
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

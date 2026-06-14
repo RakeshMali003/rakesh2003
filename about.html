@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Rakesh Mali — Digital Architect</title>
+    <meta name="description" content="Learn about Rakesh Mali, a results-driven Full-Stack & Frontend Developer with hands-on experience building scalable web applications.">
+    <meta name="author" content="Rakesh Mali">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- React & DOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel Standalone -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    colors: {
+                        lightBg: '#f8f9fa',
+                        panelBg: '#ffffff',
+                        textDark: '#0f172a',
+                        textMuted: '#475569',
+                        orangeAccent: '#ff5e3a',
+                        orangeHover: '#e04c2b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { margin: 0; background-color: #f8f9fa; color: #0f172a; font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+        ::selection { background-color: #ff5e3a; color: #ffffff; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8f9fa; }
+        ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff5e3a; }
+        .bento-card { background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.05); box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.02); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .bento-card:hover { border-color: rgba(255, 94, 58, 0.2); box-shadow: 0 10px 30px -10px rgba(255, 94, 58, 0.08); transform: translateY(-2px); }
+    </style>
+
+    <!-- Dark Mode Init -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body className="bg-lightBg dark:bg-[#050505] text-textDark dark:text-white transition-colors duration-300">
+    <div id="root"></div>
+
+        <!-- Shared Nav, Footer, Cursor & Scroll Progress -->
+    <script src="shared_components.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion } = window.Motion;
+
+        const App = () => {
+            const { CustomCursor, ScrollProgress, Nav, Footer } = window.SharedComponents;
+
+            const experience = [
+                {
+                    num: "/01",
+                    title: "Software Engineer Intern — InfoJobs",
+                    period: "Sep 2025 - Present • 9 mos",
+                    desc: "Worked as a Software Engineer Intern on the development of a full-stack Healthcare ERP system using React.js, Node.js, Express.js, and PostgreSQL. Contributed to modules including Admin, Doctor, Patient, Clinic, Laboratory, and Appointment Management.",
+                    tags: ["React.js", "Node.js", "PostgreSQL", "Express.js"]
+                },
+                {
+                    num: "/02",
+                    title: "GDGC MUJ Web Development Lead",
+                    period: "Google Developer Groups on Campus • MUJ",
+                    desc: "Led web development initiatives for the Google Developer Group on Campus at Manipal University Jaipur. Organized workshops, coding events, and guided junior developers in modern web technologies.",
+                    tags: ["React.js", "Leadership", "Community"]
+                }
+            ];
+
+            const skills = [
+                { cat: "Frontend", items: [
+                    { name: "React.js", icon: "fa-brands fa-react text-sky-500" },
+                    { name: "HTML5", icon: "fa-brands fa-html5 text-orange-500" },
+                    { name: "CSS3", icon: "fa-brands fa-css3-alt text-blue-500" },
+                    { name: "Tailwind CSS", icon: "fa-solid fa-wind text-teal-400" },
+                    { name: "Framer Motion", icon: "fa-solid fa-bolt text-purple-500" }
+                ] },
+                { cat: "Backend", items: [
+                    { name: "Node.js", icon: "fa-brands fa-node-js text-green-500" },
+                    { name: "Express.js", icon: "fa-solid fa-server text-gray-500" },
+                    { name: "PHP", icon: "fa-brands fa-php text-indigo-400" },
+                    { name: "MySQL", icon: "fa-solid fa-database text-blue-400" },
+                    { name: "PostgreSQL", icon: "fa-solid fa-database text-blue-600" }
+                ] },
+                { cat: "Tools", items: [
+                    { name: "Git", icon: "fa-brands fa-git-alt text-red-500" },
+                    { name: "Figma", icon: "fa-brands fa-figma text-pink-500" },
+                    { name: "VS Code", icon: "fa-solid fa-code text-blue-500" },
+                    { name: "Postman", icon: "fa-solid fa-rocket text-orange-500" },
+                    { name: "Linux", icon: "fa-brands fa-linux text-yellow-600" }
+                ] },
+                { cat: "Practices", items: [
+                    { name: "AI-assisted Dev", icon: "fa-solid fa-robot text-indigo-500" },
+                    { name: "Responsive Design", icon: "fa-solid fa-mobile-screen text-gray-600" },
+                    { name: "SEO", icon: "fa-solid fa-magnifying-glass text-green-500" },
+                    { name: "Clean Code", icon: "fa-solid fa-broom text-yellow-500" }
+                ] }
+            ];
+
+            return (
+                <div className="relative antialiased">
+                    <CustomCursor />
+                    <ScrollProgress />
+                    <Nav activePage="about" />
+
+                    {/* Hero Banner */}
+                    <section className="relative pt-32 pb-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-black/5 dark:border-white/5 mt-8">
+                        <div className="flex flex-col lg:flex-row gap-12 items-center">
+                            <div className="flex-1 text-left">
+                                <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6 }}
+                                    className="inline-block px-4 py-2 bg-textDark text-white text-[10px] font-mono font-bold uppercase rounded-full tracking-widest mb-6">
+                                    About Rakesh Mali
+                                </motion.div>
+                                <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
+                                    className="text-4xl md:text-6xl lg:text-7xl font-black font-display text-textDark dark:text-white tracking-tight leading-[1.1] mb-6">
+                                    Engineering <span className="text-orangeAccent">experiences</span> that inspire.
+                                </motion.h1>
+                                <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
+                                    className="text-textMuted dark:text-white/60 font-mono text-sm md:text-base max-w-xl leading-relaxed mb-8">
+                                    I am a results-driven Full-Stack & Frontend Developer with hands-on experience building scalable web applications using React.js, Node.js, and PostgreSQL. Dedicated to delivering high-performance solutions and optimizing workflows through AI-assisted development.
+                                </motion.p>
+                                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}
+                                    className="flex gap-4">
+                                    <a href="#experience" className="px-6 py-3.5 bg-textDark hover:bg-orangeAccent text-white text-xs font-mono font-bold uppercase rounded-xl tracking-wider transition-colors shadow-lg shadow-textDark/20">
+                                        View Experience
+                                    </a>
+                                    <a href={window.CALENDLY_LINK} target="_blank" className="px-6 py-3.5 border border-black/10 dark:border-white/10 hover:border-black/30 text-textDark dark:text-white text-xs font-mono font-bold uppercase rounded-xl tracking-wider transition-colors">
+                                        Let's Talk
+                                    </a>
+                                </motion.div>
+                            </div>
+                            <div className="flex-1 w-full relative">
+                                <motion.div initial={{ opacity: 0, x: 50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.4 }}
+                                    className="relative rounded-[2.5rem] overflow-hidden aspect-square md:aspect-[4/3] bg-lightBg dark:bg-[#050505] border border-black/5 dark:border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.05)] p-4">
+                                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=800&q=80" alt="Code and Design" className="w-full h-full object-cover rounded-3xl grayscale hover:grayscale-0 transition-all duration-700" />
+                                    {/* Overlay badge */}
+                                    <div className="absolute bottom-10 -left-4 md:-left-8 bg-white dark:bg-[#0b0c10] p-5 rounded-[2rem] shadow-xl border border-black/5 dark:border-white/5 animate-[bounce_4s_infinite]">
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-14 h-14 rounded-full bg-orangeAccent/10 flex items-center justify-center text-orangeAccent">
+                                                <i className="fa-solid fa-code text-2xl"></i>
+                                            </div>
+                                            <div>
+                                                <div className="text-3xl font-black font-display text-textDark dark:text-white leading-none mb-1">100%</div>
+                                                <div className="text-[10px] font-mono text-textMuted dark:text-white/60 uppercase tracking-wider">Code Quality</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Stats Row */}
+                    <section className="py-16 px-4 md:px-8 max-w-7xl mx-auto">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                            {[
+                                { value: "3+", label: "Years Coding" },
+                                { value: "9+", label: "Projects Delivered" },
+                                { value: "200+", label: "Concurrent Users" },
+                                { value: "100%", label: "Client Satisfaction" }
+                            ].map((stat, i) => (
+                                <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.1 }} viewport={{ once: true }}
+                                    className="bg-white dark:bg-[#0b0c10] p-8 rounded-[2.5rem] border border-black/5 dark:border-white/5 shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_10px_30px_rgba(255,94,58,0.08)] hover:border-orangeAccent/20 transition-all duration-300">
+                                    <div className="text-4xl md:text-5xl font-black font-display text-textDark dark:text-white mb-2">{stat.value}</div>
+                                    <div className="text-[10px] font-mono text-textMuted dark:text-white/60 uppercase tracking-widest">{stat.label}</div>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Combined Experience & Technical Stack */}
+                    <section id="experience" className="py-20 px-4 md:px-8 max-w-7xl mx-auto text-left scroll-mt-24">
+                        <div className="flex flex-col mb-16">
+                            <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-4">/Journey & Skills</span>
+                            <h2 className="text-3xl md:text-5xl font-black font-display text-textDark dark:text-white">Professional Experience</h2>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            {/* Left: Experience Timeline */}
+                            <div className="lg:col-span-7 space-y-6">
+                                {experience.map((exp, i) => (
+                                    <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.5, delay: i * 0.1 }} viewport={{ once: true }}
+                                        className="bg-white dark:bg-[#0b0c10] p-8 md:p-10 rounded-[2.5rem] border border-black/5 dark:border-white/5 shadow-sm hover:border-orangeAccent/30 hover:shadow-lg transition-all duration-300 relative overflow-hidden group">
+                                        <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-orangeAccent/10 to-transparent rounded-bl-full -mr-20 -mt-20 transition-transform duration-500 group-hover:scale-150"></div>
+                                        <div className="relative z-10">
+                                            <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold mb-3 block">{exp.period}</span>
+                                            <h3 className="text-2xl font-black font-display text-textDark dark:text-white mb-4 leading-tight">{exp.title}</h3>
+                                            <p className="text-textMuted dark:text-white/60 font-mono text-sm leading-relaxed mb-8">{exp.desc}</p>
+                                            <div className="flex flex-wrap gap-2">
+                                                {exp.tags.map((t, j) => (
+                                                    <span key={j} className="px-4 py-2 bg-textDark/5 text-textDark dark:text-white text-[10px] font-mono font-bold uppercase rounded-xl border border-black/5 dark:border-white/5">{t}</span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                ))}
+                            </div>
+
+                            {/* Right: Skills Marquee */}
+                            <div className="lg:col-span-5 h-[600px] relative overflow-hidden rounded-[2.5rem] bg-transparent p-0">
+                                {/* Top/Bottom Gradients for smooth fade */}
+                                <div className="absolute left-0 right-0 top-0 h-24 bg-gradient-to-b from-[#f8f9fa] to-transparent z-10 pointer-events-none"></div>
+                                <div className="absolute left-0 right-0 bottom-0 h-32 bg-gradient-to-t from-[#f8f9fa] to-transparent z-10 pointer-events-none"></div>
+
+                                <div className="grid grid-cols-2 gap-6 h-full">
+                                    {/* Column 1 (Scrolls Up) */}
+                                    <div className="overflow-hidden relative h-full">
+                                        <motion.div 
+                                            animate={{ y: ["0%", "-50%"] }} 
+                                            transition={{ repeat: Infinity, ease: "linear", duration: 30 }}
+                                            className="flex flex-col gap-6"
+                                        >
+                                            {Array.from({ length: 4 }).map((_, repeatIndex) => (
+                                                <React.Fragment key={repeatIndex}>
+                                                    {[...skills[0].items, ...skills[1].items].map((item, j) => (
+                                                        <span key={`${repeatIndex}-${j}`} className="flex items-center gap-4 px-5 py-4 bg-white dark:bg-[#0b0c10] border border-black/[0.04] rounded-[1.5rem] text-sm font-display font-bold text-textDark dark:text-white tracking-wide shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(255,94,58,0.1)] hover:border-orangeAccent/30 hover:-translate-y-1 transition-all duration-300 cursor-default w-full group">
+                                                            <div className="w-10 h-10 rounded-2xl bg-lightBg dark:bg-[#050505] group-hover:bg-orangeAccent/10 flex items-center justify-center transition-colors text-lg">
+                                                                <i className={item.icon}></i>
+                                                            </div>
+                                                            {item.name}
+                                                        </span>
+                                                    ))}
+                                                </React.Fragment>
+                                            ))}
+                                        </motion.div>
+                                    </div>
+
+                                    {/* Column 2 (Scrolls Down) */}
+                                    <div className="overflow-hidden relative h-full pt-10">
+                                        <motion.div 
+                                            animate={{ y: ["-50%", "0%"] }} 
+                                            transition={{ repeat: Infinity, ease: "linear", duration: 35 }}
+                                            className="flex flex-col gap-6"
+                                        >
+                                            {Array.from({ length: 4 }).map((_, repeatIndex) => (
+                                                <React.Fragment key={repeatIndex}>
+                                                    {[...skills[2].items, ...skills[3].items].map((item, j) => (
+                                                        <span key={`${repeatIndex}-${j}`} className="flex items-center gap-4 px-5 py-4 bg-white dark:bg-[#0b0c10] border border-black/[0.04] rounded-[1.5rem] text-sm font-display font-bold text-textDark dark:text-white tracking-wide shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgba(255,94,58,0.1)] hover:border-orangeAccent/30 hover:-translate-y-1 transition-all duration-300 cursor-default w-full group">
+                                                            <div className="w-10 h-10 rounded-2xl bg-lightBg dark:bg-[#050505] group-hover:bg-orangeAccent/10 flex items-center justify-center transition-colors text-lg">
+                                                                <i className={item.icon}></i>
+                                                            </div>
+                                                            {item.name}
+                                                        </span>
+                                                    ))}
+                                                </React.Fragment>
+                                            ))}
+                                        </motion.div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CTA */}
+                    <section className="py-24 px-4 md:px-8 max-w-7xl mx-auto text-center mt-12 bg-white dark:bg-[#0b0c10] rounded-[3rem] border border-black/5 dark:border-white/5 shadow-[0_10px_40px_rgba(0,0,0,0.03)] relative overflow-hidden">
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-3xl bg-gradient-to-b from-orangeAccent/5 to-transparent pointer-events-none"></div>
+                        <div className="relative z-10">
+                            <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-4">/Let's Connect</span>
+                            <h2 className="text-4xl md:text-6xl font-black font-display text-textDark dark:text-white mb-6">Ready to work together?</h2>
+                            <p className="text-textMuted dark:text-white/60 font-mono text-sm md:text-base max-w-xl mx-auto mb-10 leading-relaxed">Book a free 30-minute strategy call and let's discuss how we can build something great together. No strings attached.</p>
+                            <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer"
+                                className="inline-flex items-center gap-3 px-8 py-4 bg-orangeAccent hover:bg-orangeHover text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
+                                Book a Call <i className="fa-solid fa-calendar-check"></i>
+                            </a>
+                        </div>
+                    </section>
+
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

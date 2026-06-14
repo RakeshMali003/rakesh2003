@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing & Packages | Rakesh Mali Web Architect</title>
+    <meta name="description" content="Transparent pricing for web development services by Rakesh Mali. Choose from Starter, Business, or Premium Pro packages.">
+    <meta name="author" content="Rakesh Mali">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily:{sans:['Outfit','sans-serif'],display:['Syne','sans-serif'],mono:['Space Grotesk','monospace']}, colors:{lightBg:'#f8f9fa',panelBg:'#ffffff',textDark:'#0f172a',textMuted:'#475569',orangeAccent:'#ff5e3a',orangeHover:'#e04c2b'} } }
+        }
+    </script>
+
+    <style>
+        body{margin:0;background-color:#f8f9fa;color:#0f172a;font-family:'Outfit',sans-serif;overflow-x:hidden;}
+        ::selection{background-color:#ff5e3a;color:#ffffff;}
+        ::-webkit-scrollbar{width:8px;} ::-webkit-scrollbar-track{background:#f8f9fa;} ::-webkit-scrollbar-thumb{background:rgba(15,23,42,0.1);border-radius:4px;} ::-webkit-scrollbar-thumb:hover{background:#ff5e3a;}
+        .bento-card{background:#ffffff;border:1px solid rgba(15,23,42,0.05);box-shadow:0 4px 20px -2px rgba(15,23,42,0.02);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);}
+        .bento-card:hover{border-color:rgba(255,94,58,0.2);box-shadow:0 10px 30px -10px rgba(255,94,58,0.08);transform:translateY(-2px);}
+    </style>
+
+    <!-- Dark Mode Init -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body className="bg-lightBg dark:bg-[#050505] text-textDark dark:text-white transition-colors duration-300">
+    <div id="root"></div>
+
+        <!-- Shared Nav, Footer, Cursor & Scroll Progress -->
+    <script src="shared_components.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion } = window.Motion;
+
+        const App = () => {
+            const { CustomCursor, ScrollProgress, Nav, Footer } = window.SharedComponents;
+            const [currency, setCurrency] = useState('INR');
+            const format = (inr, usd) => currency === 'INR' ? `₹${inr.toLocaleString()}` : `$${usd}`;
+
+            const basicFeatures = ["Up to 8 responsive pages","100% custom styling layout","Clean & commented source code","Responsive UI configuration","Content upload & forms setup","SEO structural config"];
+            const standardFeatures = ["Up to 10 responsive pages","100% custom styling layout","Clean & commented source code","Responsive UI configuration","Content upload & forms setup","SEO structural config","CMS integrations (WordPress/Custom)"];
+            const premiumFeatures = ["Up to 10 responsive pages (Expandable)","100% custom styling layout","Clean & commented source code","Responsive UI configuration","Content upload & forms setup","SEO structural config","CMS integrations (WordPress/Custom)","Premium animations & Three.js canvas"];
+
+            return (
+                <div className="relative antialiased">
+                    <CustomCursor />
+                    <ScrollProgress />
+                    <Nav activePage="pricing" />
+
+                    {/* Header Banner */}
+                    <section className="relative pt-36 px-4 md:px-8 max-w-7xl mx-auto">
+                        <div className="text-left py-12 border-b border-black/5 dark:border-white/5">
+                            <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-4">/Pricing Matrix</span>
+                            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black font-display text-textDark dark:text-white tracking-tight leading-none mb-6">Service Packages</h1>
+                            {/* Currency Switcher */}
+                            <div className="inline-flex bg-textDark/5 p-1 rounded-full border border-black/5 dark:border-white/5 mt-4">
+                                <button onClick={() => setCurrency('INR')} className={`px-4 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase transition-all ${currency === 'INR' ? 'bg-textDark text-white shadow-sm' : 'text-textMuted dark:text-white/60'}`}>₹ INR</button>
+                                <button onClick={() => setCurrency('USD')} className={`px-4 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase transition-all ${currency === 'USD' ? 'bg-textDark text-white shadow-sm' : 'text-textMuted dark:text-white/60'}`}>$ USD</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Packages Grid */}
+                    <section className="py-16 px-4 md:px-8 max-w-7xl mx-auto text-left">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-16">
+                            {/* Starter */}
+                            <motion.div initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }} transition={{ delay:0.1 }}
+                                className="bento-card p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-between hover:border-orangeAccent/50 min-h-[580px]">
+                                <div>
+                                    <span className="text-[9px] font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-2">Starter</span>
+                                    <h3 className="text-2xl font-bold font-display text-textDark dark:text-white mb-4 leading-none">Basic Package</h3>
+                                    <div className="text-4xl font-black font-display text-textDark dark:text-white mb-2">{format(4000, 50)}</div>
+                                    <span className="text-[10px] font-mono text-textMuted dark:text-white/60">3 Days Delivery | 2 Revisions</span>
+                                    <p className="text-xs text-textMuted dark:text-white/60 font-mono leading-relaxed my-6 border-y border-black/5 dark:border-white/5 py-4">Simple responsive website with clean design, perfect for personal or small business use.</p>
+                                    <ul className="space-y-3 mb-8">{basicFeatures.map((f,i)=><li key={i} className="flex items-center gap-2 text-xs font-mono text-textMuted dark:text-white/60"><i className="fa-solid fa-check text-orangeAccent text-[10px]"/>{f}</li>)}</ul>
+                                </div>
+                                <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="w-full text-center py-4 bg-textDark hover:bg-orangeAccent text-white text-[10px] font-mono font-bold uppercase rounded-xl transition-colors block">Book Project</a>
+                            </motion.div>
+
+                            {/* Business */}
+                            <motion.div initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }} transition={{ delay:0.2 }}
+                                className="bento-card p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-between border-orangeAccent/50 shadow-lg relative min-h-[580px]">
+                                <div className="absolute top-0 right-0 bg-orangeAccent text-white text-[8px] font-mono font-bold uppercase tracking-widest py-1.5 px-4 rounded-bl-xl shadow-md">Highly Chosen</div>
+                                <div>
+                                    <span className="text-[9px] font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-2">Business</span>
+                                    <h3 className="text-2xl font-bold font-display text-textDark dark:text-white mb-4 leading-none">Standard Package</h3>
+                                    <div className="text-4xl font-black font-display text-textDark dark:text-white mb-2">{format(9000, 110)}</div>
+                                    <span className="text-[10px] font-mono text-textMuted dark:text-white/60">7 Days Delivery | 4 Revisions</span>
+                                    <p className="text-xs text-textMuted dark:text-white/60 font-mono leading-relaxed my-6 border-y border-black/5 dark:border-white/5 py-4">Full business website with custom layout design, contact forms, and content management integration.</p>
+                                    <ul className="space-y-3 mb-8">{standardFeatures.map((f,i)=><li key={i} className="flex items-center gap-2 text-xs font-mono text-textMuted dark:text-white/60"><i className="fa-solid fa-check text-orangeAccent text-[10px]"/>{f}</li>)}</ul>
+                                </div>
+                                <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="w-full text-center py-4 bg-orangeAccent hover:bg-orangeHover text-white text-[10px] font-mono font-bold uppercase rounded-xl transition-colors block">Book Project</a>
+                            </motion.div>
+
+                            {/* Pro */}
+                            <motion.div initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }} transition={{ delay:0.3 }}
+                                className="bento-card p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-between hover:border-orangeAccent/50 min-h-[580px]">
+                                <div>
+                                    <span className="text-[9px] font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-2">Pro</span>
+                                    <h3 className="text-2xl font-bold font-display text-textDark dark:text-white mb-4 leading-none">Premium Pro</h3>
+                                    <div className="text-4xl font-black font-display text-textDark dark:text-white mb-2">{format(14499, 175)}</div>
+                                    <span className="text-[10px] font-mono text-textMuted dark:text-white/60">10 Days Delivery | Unlimited Revisions</span>
+                                    <p className="text-xs text-textMuted dark:text-white/60 font-mono leading-relaxed my-6 border-y border-black/5 dark:border-white/5 py-4">Complete web solutions with advanced features, After Effects scroll transitions, and full database architectures.</p>
+                                    <ul className="space-y-3 mb-8">{premiumFeatures.map((f,i)=><li key={i} className="flex items-center gap-2 text-xs font-mono text-textMuted dark:text-white/60"><i className="fa-solid fa-check text-orangeAccent text-[10px]"/>{f}</li>)}</ul>
+                                </div>
+                                <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="w-full text-center py-4 bg-textDark hover:bg-orangeAccent text-white text-[10px] font-mono font-bold uppercase rounded-xl transition-colors block">Book Project</a>
+                            </motion.div>
+                        </div>
+
+                        {/* Policies */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-mono text-xs">
+                            <div className="bento-card p-8 rounded-3xl border-l-4 border-l-orangeAccent">
+                                <h4 className="font-bold text-textDark dark:text-white uppercase mb-3"><i className="fa-solid fa-receipt text-orangeAccent mr-2"></i>Milestones Structure</h4>
+                                <p className="text-textMuted dark:text-white/60 leading-relaxed">Agreements are processed via milestones: <strong className="text-textDark dark:text-white">20-40% advance payment</strong> upon signing scope agreements, <strong className="text-textDark dark:text-white">20-30%</strong> upon preview loop deliveries, and remaining balance on launch.</p>
+                            </div>
+                            <div className="bento-card p-8 rounded-3xl border-l-4 border-l-orangeAccent">
+                                <h4 className="font-bold text-textDark dark:text-white uppercase mb-3"><i className="fa-solid fa-screwdriver-wrench text-orangeAccent mr-2"></i>Post-Launch Handovers</h4>
+                                <p className="text-textMuted dark:text-white/60 leading-relaxed">We deliver <strong className="text-textDark dark:text-white">15-45 days of free bug-fixing</strong>. Full ownership handovers, video training, and code documentation are shared upon project closing.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details | Rakesh Mali</title>
+    <meta name="description" content="Detailed case study of a web development project by Rakesh Mali.">
+    <meta name="author" content="Rakesh Mali">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily:{sans:['Outfit','sans-serif'],display:['Syne','sans-serif'],mono:['Space Grotesk','monospace']}, colors:{lightBg:'#f8f9fa',panelBg:'#ffffff',textDark:'#0f172a',textMuted:'#475569',orangeAccent:'#ff5e3a',orangeHover:'#e04c2b'} } }
+        }
+    </script>
+
+    <style>
+        body{margin:0;background-color:#f8f9fa;color:#0f172a;font-family:'Outfit',sans-serif;overflow-x:hidden;}
+        ::selection{background-color:#ff5e3a;color:#ffffff;}
+        ::-webkit-scrollbar{width:8px;} ::-webkit-scrollbar-track{background:#f8f9fa;} ::-webkit-scrollbar-thumb{background:rgba(15,23,42,0.1);border-radius:4px;} ::-webkit-scrollbar-thumb:hover{background:#ff5e3a;}
+        .bento-card{background:#ffffff;border:1px solid rgba(15,23,42,0.05);box-shadow:0 4px 20px -2px rgba(15,23,42,0.02);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);}
+        .bento-card:hover{border-color:rgba(255,94,58,0.2);box-shadow:0 10px 30px -10px rgba(255,94,58,0.08);transform:translateY(-2px);}
+    </style>
+
+    <!-- Dark Mode Init -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body className="bg-lightBg dark:bg-[#050505] text-textDark dark:text-white transition-colors duration-300">
+    <div id="root"></div>
+
+        <!-- Shared Nav, Footer, Cursor & Scroll Progress -->
+    <script src="shared_components.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion } = window.Motion;
+
+        const projects = {
+            "shiv-shakti": {
+                title: "Shiv Shakti Hostel",
+                category: "UI Development",
+                year: "2025",
+                status: "In Progress",
+                stack: ["React.js", "Tailwind CSS", "Framer Motion"],
+                desc: "Leading the UI design and development process for Elinic. Ensuring a modern, intuitive, and responsive interface. The project focuses on creating an accessible and visually appealing hostel management interface.",
+                challenge: "The key challenge was building a clean, modern UI that works seamlessly across all device sizes while maintaining fast load times.",
+                solution: "We adopted a mobile-first design approach with React.js components and Tailwind CSS utility classes, ensuring rapid development and consistent styling.",
+                imgId: "1588872657578-7efd1f1555ed"
+            },
+            "lucky-event": {
+                title: "Lucky Event Management Platform",
+                category: "Wedding Solutions",
+                year: "2024",
+                status: "Completed",
+                stack: ["HTML/CSS/JS", "Figma Design", "MySQL"],
+                desc: "An elegant interactive event system mapping venues, caterers, and decorators. Built with responsive layouts and conversion-optimized flow parameters for weddings and corporate events.",
+                challenge: "Creating an intuitive booking flow that handles complex vendor relationships and availability calendars.",
+                solution: "Implemented a step-by-step booking wizard with real-time availability checking and integrated payment milestones.",
+                imgId: "1519741497674-4e7e7e5e7e7e"
+            },
+            "attellia-ai": {
+                title: "Attellia Enterprise AI Interface",
+                category: "AI & Automations",
+                year: "2025",
+                status: "Completed",
+                stack: ["React.js", "Tailwind CSS", "OpenAI API"],
+                desc: "Advanced landing pages and workspace diagnostics for business machine learning models. Built using Framer-style component architectures and smooth canvas visuals.",
+                challenge: "Translating complex AI capabilities into an understandable, visually appealing interface for non-technical business users.",
+                solution: "Created a clean, data-visualization-focused dashboard with animated metrics and plain-language AI insights.",
+                imgId: "1677442136019-21780ecad995"
+            },
+            "prime-bank": {
+                title: "Prime Bank Administrative Suite",
+                category: "Fintech Security",
+                year: "2024",
+                status: "Completed",
+                stack: ["PHP", "MySQL", "AES Encryption", "Bootstrap"],
+                desc: "Secure enterprise dashboard offering secure transaction logs, role-based panel control, and AES encryption pipelines for banking operations.",
+                challenge: "Ensuring enterprise-grade security while maintaining a clean, fast admin interface for bank staff.",
+                solution: "Implemented AES-256 encryption for sensitive data, role-based access control, and comprehensive audit logging.",
+                imgId: "1554260924-28d7e443b707"
+            },
+            "joshi-electronics": {
+                title: "Joshi Electronics Store",
+                category: "E-Commerce Platform",
+                year: "2024",
+                status: "Completed",
+                stack: ["PHP", "MySQL", "JavaScript", "CSS3"],
+                desc: "Feature-rich product catalog with dynamic filtering, wishlist, and order management. Built with PHP backend and responsive modern frontend.",
+                challenge: "Building a fast, searchable product catalog with hundreds of SKUs and real-time inventory management.",
+                solution: "Implemented AJAX-powered filtering, lazy-loaded images, and an optimized MySQL query structure for fast page loads.",
+                imgId: "1491553895911-0055eca6402d"
+            },
+            "medcare-erp": {
+                title: "MedCare Healthcare ERP",
+                category: "Healthcare Systems",
+                year: "2025",
+                status: "In Progress",
+                stack: ["React.js", "Node.js", "PostgreSQL", "Express.js"],
+                desc: "A full-stack Healthcare ERP system with modules for Admin, Doctor, Patient, Clinic, Laboratory, and Appointment Management supporting 200+ concurrent users.",
+                challenge: "Building a robust, scalable ERP that handles concurrent users across multiple hospital departments without performance degradation.",
+                solution: "Adopted a microservices-inspired architecture with PostgreSQL connection pooling and React state management for real-time updates.",
+                imgId: "1576091160399-112ba8d25d1d"
+            }
+        };
+
+        const App = () => {
+            const { CustomCursor, ScrollProgress, Nav, Footer } = window.SharedComponents;
+            const [project, setProject] = useState(null);
+
+            useEffect(() => {
+                const params = new URLSearchParams(window.location.search);
+                const id = params.get('id') || 'shiv-shakti';
+                setProject(projects[id] || projects['shiv-shakti']);
+            }, []);
+
+            if (!project) return <div className="flex items-center justify-center min-h-screen text-textMuted dark:text-white/60 font-mono text-sm">Loading...</div>;
+
+            return (
+                <div className="relative antialiased">
+                    <CustomCursor />
+                    <ScrollProgress />
+                    <Nav activePage="projects" />
+
+                    {/* Hero Banner */}
+                    <section className="relative pt-36 pb-12 px-4 md:px-8 max-w-7xl mx-auto text-left border-b border-black/5 dark:border-white/5">
+                        <motion.a href="projects.html" initial={{ opacity:0, x:-20 }} animate={{ opacity:1, x:0 }}
+                            className="inline-flex items-center gap-2 text-[10px] font-mono text-textMuted dark:text-white/60 uppercase tracking-widest hover:text-orangeAccent transition-colors mb-6">
+                            <i className="fa-solid fa-arrow-left text-[10px]"></i> Back to Projects
+                        </motion.a>
+                        <motion.span initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1 }}
+                            className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-3">/{project.category}</motion.span>
+                        <motion.h1 initial={{ opacity:0, y:30 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.15 }}
+                            className="text-4xl md:text-6xl font-black font-display text-textDark dark:text-white tracking-tight leading-none mb-6">
+                            {project.title}
+                        </motion.h1>
+                        <div className="flex flex-wrap items-center gap-4">
+                            <span className={`px-3 py-1 rounded-full text-[9px] font-mono font-bold uppercase ${project.status === 'In Progress' ? 'bg-blue-50 text-blue-600 border border-blue-100' : 'bg-green-50 text-green-600 border border-green-100'}`}>{project.status}</span>
+                            <span className="text-[10px] font-mono text-textMuted dark:text-white/60">{project.year}</span>
+                        </div>
+                    </section>
+
+                    {/* Project Image */}
+                    <section className="py-12 px-4 md:px-8 max-w-7xl mx-auto">
+                        <motion.div initial={{ opacity:0, y:30 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.2 }}
+                            className="w-full h-64 md:h-96 rounded-[2rem] overflow-hidden bg-lightBg dark:bg-[#050505] border border-black/5 dark:border-white/5">
+                            <img src={`https://images.unsplash.com/photo-${project.imgId}?auto=format&fit=crop&w=1200&q=80`}
+                                className="w-full h-full object-cover" alt={project.title} />
+                        </motion.div>
+                    </section>
+
+                    {/* Content Grid */}
+                    <section className="py-12 px-4 md:px-8 max-w-7xl mx-auto">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
+
+                            {/* Left: Main Details */}
+                            <div className="lg:col-span-2 space-y-8">
+                                <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} className="bento-card p-8 rounded-[2rem]">
+                                    <h2 className="text-lg font-bold font-display text-textDark dark:text-white mb-4">Overview</h2>
+                                    <p className="text-textMuted dark:text-white/60 font-mono text-sm leading-relaxed">{project.desc}</p>
+                                </motion.div>
+                                <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} transition={{ delay:0.1 }} className="bento-card p-8 rounded-[2rem]">
+                                    <h2 className="text-lg font-bold font-display text-textDark dark:text-white mb-4">The Challenge</h2>
+                                    <p className="text-textMuted dark:text-white/60 font-mono text-sm leading-relaxed">{project.challenge}</p>
+                                </motion.div>
+                                <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} transition={{ delay:0.2 }} className="bento-card p-8 rounded-[2rem]">
+                                    <h2 className="text-lg font-bold font-display text-textDark dark:text-white mb-4">The Solution</h2>
+                                    <p className="text-textMuted dark:text-white/60 font-mono text-sm leading-relaxed">{project.solution}</p>
+                                </motion.div>
+                            </div>
+
+                            {/* Right: Sidebar */}
+                            <div className="space-y-6">
+                                <div className="bento-card p-6 rounded-2xl">
+                                    <h3 className="text-xs font-mono font-bold text-orangeAccent uppercase tracking-widest mb-4">Tech Stack</h3>
+                                    <div className="flex flex-wrap gap-2">
+                                        {project.stack.map((t, i) => (
+                                            <span key={i} className="px-3 py-1.5 bg-textDark/5 text-textDark dark:text-white text-[10px] font-mono font-bold uppercase rounded-lg border border-black/5 dark:border-white/5">{t}</span>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className="bento-card p-6 rounded-2xl text-center">
+                                    <p className="text-xs font-mono text-textMuted dark:text-white/60 mb-4">Interested in a similar project?</p>
+                                    <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer"
+                                        className="w-full py-3 bg-orangeAccent hover:bg-orangeHover text-white text-[10px] font-mono font-bold uppercase rounded-xl transition-colors block">
+                                        Book a Call ↗
+                                    </a>
+                                </div>
+                                <div className="bento-card p-6 rounded-2xl">
+                                    <h3 className="text-xs font-mono font-bold text-textMuted dark:text-white/60 uppercase tracking-widest mb-4">More Projects</h3>
+                                    {Object.entries(projects).filter(([id]) => id !== new URLSearchParams(window.location.search).get('id')).slice(0,3).map(([id, p]) => (
+                                        <a key={id} href={`project_detail.html?id=${id}`}
+                                            className="flex items-center gap-3 py-3 border-b border-black/5 dark:border-white/5 last:border-0 hover:text-orangeAccent transition-colors group">
+                                            <div className="w-1.5 h-1.5 bg-orangeAccent/30 group-hover:bg-orangeAccent rounded-full shrink-0 transition-colors"></div>
+                                            <span className="text-xs font-mono text-textDark dark:text-white group-hover:text-orangeAccent transition-colors">{p.title}</span>
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

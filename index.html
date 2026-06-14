@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakesh Mali | Digital Architect & Full-Stack Developer</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Portfolio of Rakesh Mali, B2B Web Architect & Full-Stack Developer. Redesigned with Swiss-minimalist layouts. Fast, responsive, and performance-tuned.">
+    <meta name="keywords" content="Rakesh Mali, Web Designer, B2B Architect, Frameblox, Suraj Kale, React Developer, PHP, MySQL, India">
+    <meta name="author" content="Rakesh Mali">
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- React & DOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel Standalone -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Framer Motion -->
+    <script src="https://unpkg.com/framer-motion@10.12.16/dist/framer-motion.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    colors: {
+                        lightBg: '#f8f9fa',
+                        panelBg: '#ffffff',
+                        textDark: '#0f172a',
+                        textMuted: '#475569',
+                        orangeAccent: '#ff5e3a',
+                        orangeHover: '#e04c2b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            margin: 0; 
+            background-color: #f8f9fa; 
+            color: #0f172a;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Selection styling */
+        ::selection {
+            background-color: #ff5e3a;
+            color: #ffffff;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { 
+            width: 8px; 
+        }
+        ::-webkit-scrollbar-track { 
+            background: #f8f9fa; 
+        }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(15, 23, 42, 0.1); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover { 
+            background: #ff5e3a; 
+        }
+
+        /* Bento Panel Grid Cards */
+        .bento-card {
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.05);
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.02);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bento-card:hover {
+            border-color: rgba(255, 94, 58, 0.2);
+            box-shadow: 0 10px 30px -10px rgba(255, 94, 58, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Testimonials Vertical Auto Scroll animation */
+        @keyframes vertical-marquee {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+        .animate-vertical-scroll {
+            animation: vertical-marquee 25s linear infinite;
+        }
+        .animate-vertical-scroll:hover {
+            animation-play-state: paused;
+        }
+
+        /* ===== BOOK CALL BUTTON — Rolling Image Animation ===== */
+
+        /* Ambient idle: subtle left-right drift */
+        @keyframes img-idle-drift {
+            0%   { transform: translateX(0%)   scale(1.05) rotate(0deg); }
+            30%  { transform: translateX(1.5%) scale(1.06) rotate(0.3deg); }
+            70%  { transform: translateX(-1%)  scale(1.05) rotate(-0.2deg); }
+            100% { transform: translateX(0%)   scale(1.05) rotate(0deg); }
+        }
+
+        /* Hover: image sweeps LEFT → RIGHT with a satisfying roll */
+        @keyframes img-roll-ltr {
+            0%   { transform: translateX(-30%) scale(1.15) rotate(-6deg); opacity: 0.6; }
+            30%  { opacity: 1; }
+            60%  { transform: translateX(5%)  scale(1.08) rotate(2deg); }
+            80%  { transform: translateX(2%)  scale(1.06) rotate(0.5deg); }
+            100% { transform: translateX(0%)  scale(1.05) rotate(0deg); }
+        }
+
+        /* Shimmer scanline sweep across the button */
+        @keyframes shimmer-sweep {
+            0%   { transform: translateX(-100%) skewX(-15deg); }
+            100% { transform: translateX(200%)  skewX(-15deg); }
+        }
+
+        /* Floating orbit ring */
+        @keyframes orbit-spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* Pulsing glow ring on idle */
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(220,38,38,0.25), 0 0 60px rgba(220,38,38,0.1); }
+            50%       { box-shadow: 0 0 50px rgba(220,38,38,0.45), 0 0 100px rgba(220,38,38,0.2); }
+        }
+
+        /* Text letter hover shimmer */
+        @keyframes text-glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255,255,255,0); }
+            50%       { text-shadow: 0 0 20px rgba(255,255,255,0.6), 0 2px 30px rgba(255,200,150,0.4); }
+        }
+
+        .book-call-btn {
+            animation: glow-pulse 3s ease-in-out infinite;
+        }
+
+        .book-call-btn .bg-img {
+            animation: img-idle-drift 8s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        .book-call-btn:hover .bg-img {
+            animation: img-roll-ltr 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .book-call-btn .shimmer {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
+            width: 60%;
+            animation: shimmer-sweep 3.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .book-call-btn .orbit-ring {
+            position: absolute;
+            width: 110%;
+            height: 200%;
+            border: 1px dashed rgba(255,80,50,0.25);
+            border-radius: 50%;
+            top: -50%;
+            left: -5%;
+            animation: orbit-spin 12s linear infinite;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .book-call-btn .orbit-ring-2 {
+            position: absolute;
+            width: 105%;
+            height: 180%;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 50%;
+            top: -40%;
+            left: -2.5%;
+            animation: orbit-spin 8s linear infinite reverse;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .book-call-btn .btn-label {
+            animation: text-glow 4s ease-in-out infinite;
+        }
+
+        .book-call-btn:hover .btn-label {
+            animation: text-glow 0.6s ease-in-out infinite;
+        }
+
+        /* Arrow bounce on hover */
+        @keyframes arrow-bounce-right {
+            0%  { transform: translateX(0); }
+            40% { transform: translateX(6px); }
+            70% { transform: translateX(2px); }
+            100%{ transform: translateX(4px); }
+        }
+        .book-call-btn:hover .btn-arrow {
+            animation: arrow-bounce-right 0.5s ease forwards;
+        }
+    </style>
+
+    <!-- Dark Mode Init -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body className="bg-lightBg dark:bg-[#050505] text-textDark dark:text-white transition-colors duration-300">
+    <div id="root"></div>
+
+    <!-- Shared Nav, Footer, Cursor & Scroll Progress -->
+    <script src="shared_components.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { motion, AnimatePresence, useScroll, useTransform } = window.Motion;
+
+        // Custom Mouse-Following Project Hover View Button (Local Component)
+        const ProjectCard = ({ project, index }) => {
+            const cardRef = useRef(null);
+            const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
+            const [isHovered, setIsHovered] = useState(false);
+
+            const handleMouseMove = (e) => {
+                if (cardRef.current) {
+                    const rect = cardRef.current.getBoundingClientRect();
+                    setHoverPos({
+                        x: e.clientX - rect.left,
+                        y: e.clientY - rect.top
+                    });
+                }
+            };
+
+            return (
+                <div 
+                    ref={cardRef}
+                    onClick={() => window.location.href = `project_detail.html?id=${project.id}`}
+                    onMouseMove={handleMouseMove}
+                    onMouseEnter={() => setIsHovered(true)}
+                    onMouseLeave={() => setIsHovered(false)}
+                    className="bento-card rounded-[2rem] overflow-hidden p-6 flex flex-col justify-between h-[440px] relative select-none cursor-pointer text-left"
+                >
+                    {/* Visual laptop placeholder mockup */}
+                    <div className="relative w-full h-1/2 bg-lightBg dark:bg-[#050505] border border-black/5 dark:border-white/5 rounded-2xl overflow-hidden flex items-center justify-center p-4">
+                        {project.laptopTheme === 'red' ? (
+                            <div className="relative w-[90%] h-full rounded-lg overflow-hidden border border-black/10 dark:border-white/10 flex items-center justify-center bg-black">
+                                <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=500&q=80" className="w-full h-full object-cover" />
+                                <div className="absolute inset-0 bg-red-600/10 mix-blend-color-dodge"></div>
+                            </div>
+                        ) : (
+                            <div className="w-[90%] h-full rounded-lg overflow-hidden border border-black/10 dark:border-white/10 flex items-center justify-center bg-white dark:bg-[#0b0c10]">
+                                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=500&q=80" className="w-full h-full object-cover" />
+                            </div>
+                        )}
+                        <span className="absolute top-3 right-3 text-[9px] font-mono bg-white dark:bg-[#0b0c10]/90 border border-black/5 dark:border-white/5 text-textDark dark:text-white font-bold px-2 py-0.5 rounded-full uppercase">
+                            {project.category}
+                        </span>
+                    </div>
+
+                    {/* Meta info */}
+                    <div className="mt-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest block mb-1">0{index + 1} / Project</span>
+                            <h3 className="text-xl md:text-2xl font-black font-display text-textDark dark:text-white mb-2 leading-tight">{project.title}</h3>
+                            <p className="text-textMuted dark:text-white/60 text-xs font-mono leading-relaxed line-clamp-3">{project.desc}</p>
+                        </div>
+
+                        <div className="flex justify-between items-center border-t border-black/5 dark:border-white/5 pt-4 mt-4">
+                            <span className="text-[10px] font-mono text-textMuted dark:text-white/60">Stack: <strong className="text-textDark dark:text-white">{project.stack[0]}</strong></span>
+                            <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-textDark/5 hover:bg-orangeAccent hover:text-white rounded-xl text-textDark dark:text-white text-[10px] font-mono font-bold uppercase transition-colors">
+                                Book Call
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Custom mouse follower view button inside the card boundaries */}
+                    <AnimatePresence>
+                        {isHovered && (
+                            <motion.div
+                                initial={{ scale: 0, opacity: 0 }}
+                                animate={{ scale: 1, opacity: 1 }}
+                                exit={{ scale: 0, opacity: 0 }}
+                                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                                style={{
+                                    left: hoverPos.x,
+                                    top: hoverPos.y,
+                                    x: "-50%",
+                                    y: "-50%"
+                                }}
+                                className="absolute pointer-events-none w-16 h-16 rounded-full border border-orangeAccent bg-orangeAccent/95 text-white flex items-center justify-center text-[10px] font-mono font-bold uppercase tracking-wider shadow-lg shadow-orangeAccent/10 z-20"
+                            >
+                                View
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
+            );
+        };
+
+        // --- Stats View Counter ---
+        const Counter = ({ value, duration = 1.2, suffix = "" }) => {
+            const [count, setCount] = useState(0);
+            const ref = useRef(null);
+            const [hasRun, setHasRun] = useState(false);
+
+            useEffect(() => {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting && !hasRun) {
+                        setHasRun(true);
+                        let start = 0;
+                        const target = parseInt(value, 10);
+                        if (isNaN(target)) {
+                            setCount(value);
+                            return;
+                        }
+                        const startTime = performance.now();
+                        const animate = (currentTime) => {
+                            const elapsedTime = currentTime - startTime;
+                            const progress = Math.min(elapsedTime / (duration * 1000), 1);
+                            const easeProgress = progress * (2 - progress); // easeOutQuad
+                            setCount(Math.floor(easeProgress * target));
+                            if (progress < 1) {
+                                requestAnimationFrame(animate);
+                            } else {
+                                setCount(target);
+                            }
+                        };
+                        requestAnimationFrame(animate);
+                    }
+                }, { threshold: 0.1 });
+
+                if (ref.current) observer.observe(ref.current);
+                return () => observer.disconnect();
+            }, [value, duration, hasRun]);
+
+            return <span ref={ref}>{count}{suffix}</span>;
+        };
+
+        // --- Continuous Projects Marquee ---
+        const HorizontalScrollCarousel = ({ projects }) => {
+            const doubledProjects = [...projects, ...projects];
+
+            return (
+                <section className="relative py-16 md:py-32 bg-lightBg dark:bg-[#050505] overflow-hidden">
+                    {/* Header ABOVE the horizontal track */}
+                    <div className="px-4 md:px-12 mb-12 md:mb-16 shrink-0 max-w-7xl mx-auto">
+                        <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-4">/Selected Works</span>
+                        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                            <div>
+                                <h2 className="text-4xl md:text-6xl font-black font-display tracking-tight text-textDark dark:text-white leading-tight mb-4">
+                                    High-quality work delivered quickly.
+                                </h2>
+                                <p className="text-textMuted dark:text-white/60 font-mono text-sm md:text-base leading-relaxed">
+                                    Explore our latest case studies, featuring full-stack development<br className="hidden md:block"/>
+                                    and premium design.
+                                </p>
+                            </div>
+                            <a href="projects.html" className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-textDark hover:bg-orangeAccent text-white font-mono font-bold text-xs uppercase tracking-wider rounded-xl transition-colors shadow-xl shrink-0">
+                                View all projects ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* Continuous Marquee Track */}
+                    <div className="w-full overflow-hidden flex items-center">
+                        <motion.div 
+                            animate={{ x: ["0%", "-50%"] }}
+                            transition={{ repeat: Infinity, ease: "linear", duration: 40 }}
+                            className="flex gap-6 md:gap-10 pl-6 md:pl-10 w-max items-center hover:[animation-play-state:paused]"
+                        >
+                            {/* Project Cards */}
+                            {doubledProjects.map((project, idx) => {
+                                const imgUrls = {
+                                    "shiv-shakti": "1588872657578-7efd1f1555ed",
+                                    "lucky-event": "1519741497674-4e7e7e5e7e7e",
+                                    "attellia-ai": "1677442136019-21780ecad995",
+                                    "prime-bank": "1554260924-28d7e443b707",
+                                    "joshi-electronics": "1491553895911-0055eca6402d"
+                                };
+                                const imgId = imgUrls[project.id] || "1491553895911-0055eca6402d";
+                                
+                                return (
+                                <div key={idx} className="w-[85vw] md:w-[700px] h-[60vh] md:h-[70vh] shrink-0 relative rounded-[2.5rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-black/5 dark:border-white/5 group cursor-pointer" onClick={() => window.location.href = `project_detail.html?id=${project.id}`}>
+                                    {/* Image */}
+                                    <div className="absolute inset-0 bg-[#0b0c10] overflow-hidden">
+                                        <img 
+                                            src={`https://images.unsplash.com/photo-${imgId}?auto=format&fit=crop&w=1200&q=80`}
+                                            className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-[1s] ease-out"
+                                            alt={project.title}
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c10]/90 via-[#0b0c10]/20 to-transparent pointer-events-none"></div>
+                                    </div>
+
+                                    {/* Content */}
+                                    <div className="absolute inset-0 p-8 md:p-12 flex flex-col justify-end pointer-events-none">
+                                        <span className="text-[10px] md:text-xs font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-4 shadow-sm">
+                                            {String((idx % projects.length) + 1).padStart(2, '0')} — {project.category}
+                                        </span>
+                                        <h3 className="text-4xl md:text-5xl font-black font-display text-white mb-6 leading-tight drop-shadow-lg">
+                                            {project.title}
+                                        </h3>
+                                        <div className="flex flex-wrap gap-2">
+                                            {project.stack.map((t, i) => (
+                                                <span key={i} className="px-4 py-2 bg-white dark:bg-[#0b0c10]/10 backdrop-blur-md text-white text-[9px] md:text-[10px] font-mono font-bold uppercase tracking-wider rounded-xl border border-white/20 shadow-sm">{t}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="absolute top-8 right-8 w-16 h-16 bg-white dark:bg-[#0b0c10] rounded-full flex items-center justify-center shadow-2xl transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
+                                        <i className="fa-solid fa-arrow-right -rotate-45 text-textDark dark:text-white text-xl"></i>
+                                    </div>
+                                </div>
+                                );
+                            })}
+                        </motion.div>
+                    </div>
+                </section>
+            );
+        };
+
+        // --- Core Application App ---
+        const App = () => {
+            const { CustomCursor, ScrollProgress, Nav, Footer } = window.SharedComponents;
+            const { scrollY } = useScroll();
+            const heroY = useTransform(scrollY, [0, 1000], [0, 400]);
+
+            const [currency, setCurrency] = useState('INR'); // INR / USD
+
+            const format = (inr, usd) => {
+                return currency === 'INR' ? `₹${inr.toLocaleString()}` : `$${usd}`;
+            };
+
+            const basicFeatures = ["Up to 8 responsive pages", "100% custom styling layout", "Clean & commented source code", "Responsive UI configuration", "Content upload & forms setup", "SEO structural config"];
+            const standardFeatures = ["Up to 10 responsive pages", "100% custom styling layout", "Clean & commented source code", "Responsive UI configuration", "Content upload & forms setup", "SEO structural config", "CMS integrations (WordPress/Custom)"];
+            const premiumFeatures = ["Up to 10 responsive pages (Expandable)", "100% custom styling layout", "Clean & commented source code", "Responsive UI configuration", "Content upload & forms setup", "SEO structural config", "CMS integrations (WordPress/Custom)", "Premium animations & Three.js canvas"];
+
+            const projects = [
+                {
+                    id: "shiv-shakti",
+                    title: "Shiv Shakti Hostel",
+                    category: "UI Development",
+                    desc: "Leading the UI design and development process for Elinic. Ensuring a modern, intuitive, and responsive interface.",
+                    stack: ["React.js", "In Progress", "2025"],
+                    laptopTheme: "white"
+                },
+                {
+                    id: "lucky-event",
+                    title: "Lucky Event Management Platform",
+                    category: "Wedding Solutions",
+                    desc: "An elegant interactive event system mapping venues, caterers, and decorators. Built with responsive layouts and conversion-optimized flow parameters.",
+                    stack: ["HTML/CSS/JS", "Figma Design"],
+                    laptopTheme: "white"
+                },
+                {
+                    id: "attellia-ai",
+                    title: "Attellia Enterprise AI Interface",
+                    category: "AI & Automations",
+                    desc: "Advanced landing pages and workspace diagnostics for business machine learning models. Built using Framer-style component architectures and smooth canvas visuals.",
+                    stack: ["React.js", "Tailwind CSS"],
+                    laptopTheme: "red"
+                },
+                {
+                    id: "prime-bank",
+                    title: "Prime Bank Administrative Suite",
+                    category: "Fintech Security",
+                    desc: "Secure enterprise dashboard offering secure transaction logs, role-based panel control, and AES encryption pipelines.",
+                    stack: ["PHP / MySQL", "AES Encryption"],
+                    laptopTheme: "white"
+                },
+                {
+                    id: "joshi-electronics",
+                    title: "Joshi Electronics E-Commerce",
+                    category: "B2B E-Commerce",
+                    desc: "High-volume product store with secure JWT checkout flows and database-backed logistics administration console.",
+                    stack: ["React / PHP", "REST API Integration"],
+                    laptopTheme: "red"
+                }
+            ];
+
+            const testimonials = [
+                {
+                    quote: "Rakesh built our wedding event planner website. The interactive UI and fast checkout layouts are exceptional. Our clients love the portal!",
+                    author: "Lucky Event Team",
+                    role: "Creative Leads",
+                    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+                    rating: 5
+                },
+                {
+                    quote: "The landing layouts designed for Attellia AI incorporate premium animations. His knowledge in layout flows and Framer style styling is perfect.",
+                    author: "Attellia Management",
+                    role: "AI Automations Team",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+                    rating: 5
+                },
+                {
+                    quote: "Our administrative inventory workflow improved by 35% using Rakesh's custom admin controls. The role management is safe and extremely clean.",
+                    author: "Joshi Electronics Team",
+                    role: "Managing Director",
+                    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80",
+                    rating: 4
+                }
+            ];
+
+            return (
+                <div className="relative antialiased">
+                    <CustomCursor />
+                    <ScrollProgress />
+                    <Nav activePage="home" />
+                    
+
+                    {/* --- Hero Section --- */}
+                    <section className="relative pt-32 px-4 md:px-8 max-w-7xl mx-auto">
+                        <motion.div 
+                            style={{ y: heroY }}
+                            className="relative rounded-[2.5rem] bg-white dark:bg-[#0b0c10] border border-black/5 dark:border-white/5 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.01)] p-8 md:p-16 flex flex-col lg:flex-row items-center gap-12"
+                        >
+                            
+                            {/* Watermark header inside hero */}
+                            <div className="absolute top-6 left-8 font-mono text-[9px] text-orangeAccent/45 font-bold uppercase tracking-widest select-none pointer-events-none">
+                                Digital Architect
+                            </div>
+
+                            <div className="flex-1 text-left z-10">
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-orangeAccent font-bold bg-orangeAccent/10 px-3 py-1 rounded-full inline-block mb-6">
+                                    B2B Web Solutions
+                                </span>
+                                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-display tracking-tight text-textDark dark:text-white leading-[1.05] mb-6 uppercase">
+                                    DIGITAL<br/>
+                                    ARCHITECT<br/>
+                                    <span className="text-2xl md:text-3xl lg:text-4xl block mt-2 text-textMuted dark:text-white/60 tracking-normal lowercase first-letter:uppercase">& build websites that grow your business faster.</span>
+                                </h1>
+                                
+                                <p className="text-textMuted dark:text-white/60 text-sm md:text-base max-w-md mb-8 leading-relaxed">
+                                    We Transform Ideas Into Stunning Websites. Elevate your online presence with custom designs, seamless user experiences, and cutting-edge development crafted to captivate and convert.
+                                </p>
+
+                                <div className="flex flex-wrap gap-4">
+                                    <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="px-6 py-3.5 bg-orangeAccent hover:bg-orangeHover text-white text-xs font-mono font-bold uppercase rounded-xl tracking-wider transition-all shadow-lg shadow-orangeAccent/20 flex items-center gap-2">
+                                        Book Call <i className="fa-solid fa-calendar-check text-xs"></i>
+                                    </a>
+                                    <a href="projects.html" className="px-6 py-3.5 bg-textDark hover:bg-orangeAccent text-white text-xs font-mono font-bold uppercase rounded-xl tracking-wider transition-all flex items-center gap-1">
+                                        Check work <span className="text-sm">→</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            {/* Visual VR Image */}
+                            <div className="flex-1 w-full flex justify-center items-center z-10 relative">
+                                <div className="relative w-full max-w-[480px] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-black/5 dark:border-white/5 group">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" 
+                                        alt="Creative Web Developer Working" 
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-textDark/60 via-transparent to-transparent flex items-end p-6">
+                                        <div className="text-white">
+                                            <h3 className="text-lg font-bold font-display leading-tight mb-1">Interaction & Design</h3>
+                                            <p className="text-[10px] font-mono text-white/80 uppercase">Jaipur Hub ⟨India⟩</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="absolute -top-4 -right-4 bg-white dark:bg-[#0b0c10] border border-black/5 dark:border-white/5 shadow-md px-4 py-2 rounded-2xl flex items-center gap-2">
+                                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                    <span className="text-[9px] font-mono text-textDark dark:text-white font-bold">OPEN FOR PROJECTS</span>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </section>
+
+                    {/* --- Metrics Divider (3 Years Coding / 9 Projects Delivered) --- */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 max-w-7xl mx-auto border-y border-black/5 dark:border-white/5 bg-white dark:bg-[#0b0c10] py-8 px-4 rounded-[2rem] my-12 shadow-[0_4px_20px_rgba(0,0,0,0.01)] text-left font-mono relative z-10">
+                        {[
+                            { value: "9", suffix: "", label: "Projects Delivered" },
+                            { value: "3", suffix: " Years", label: "Years Coding" },
+                            { value: "100", suffix: "%", label: "Satisfaction Rate" },
+                            { value: "15", suffix: " Days", label: "Average Turnaround" }
+                        ].map((stat, i) => (
+                            <div key={i} className="px-6 py-2 border-r border-black/5 dark:border-white/5 last:border-0 flex flex-col justify-center">
+                                <span className="text-[10px] text-textMuted dark:text-white/60 uppercase mb-1 block">0{i+1}. {stat.label}</span>
+                                <strong className="text-2xl md:text-3xl text-textDark dark:text-white font-bold tracking-tight">
+                                    <Counter value={stat.value} suffix={stat.suffix} />
+                                </strong>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* --- Projects Preview Grid --- */}
+                    {/* --- Projects Preview Horizontal Scroll --- */}
+                    <HorizontalScrollCarousel projects={projects} />
+                    {/* --- Continuous Scrolling Services Marquee --- */}
+                    <div className="w-full bg-orangeAccent text-white overflow-hidden py-4 border-y border-black/5 dark:border-white/5 flex flex-col mt-24 relative shadow-lg shadow-orangeAccent/10">
+                        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                        <div className="flex whitespace-nowrap overflow-hidden items-center group">
+                            {/* Inner scrolling div */}
+                            <motion.div 
+                                animate={{ x: ["-50%", "0%"] }} 
+                                transition={{ repeat: Infinity, ease: "linear", duration: 45 }}
+                                className="flex items-center text-lg md:text-2xl font-black font-display uppercase tracking-widest gap-12"
+                            >
+                                {/* Duplicated for infinite scroll */}
+                                {Array.from({ length: 4 }).map((_, i) => (
+                                    <React.Fragment key={i}>
+                                        <span className="flex items-center gap-4">
+                                            <i className="fa-solid fa-code text-white/50"></i> B2B STRATEGY
+                                        </span>
+                                        <span className="flex items-center gap-4 text-white/70">
+                                            <i className="fa-solid fa-asterisk text-white/30 text-xs"></i> 
+                                            WE DESIGN & BUILD WEBSITES
+                                        </span>
+                                        <span className="flex items-center gap-4">
+                                            <i className="fa-solid fa-laptop-code text-white/50"></i> DIGITAL ARCHITECT
+                                        </span>
+                                        <span className="flex items-center gap-4 text-white/70">
+                                            <i className="fa-solid fa-asterisk text-white/30 text-xs"></i> 
+                                            GROW YOUR BUSINESS FASTER
+                                        </span>
+                                    </React.Fragment>
+                                ))}
+                            </motion.div>
+                        </div>
+                    </div>
+
+                    {/* --- Testimonials Infinite Auto Vertical Scroll --- */}
+                    <section className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-t border-black/5 dark:border-white/5 overflow-hidden">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center text-left">
+                            
+                            {/* Left Text Detail */}
+                            <div className="lg:col-span-5">
+                                <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-4">/Reviews</span>
+                                <h2 className="text-3xl md:text-5xl font-black font-display tracking-tight text-textDark dark:text-white leading-none mb-6">What Our Customers Say</h2>
+                                <p className="text-textMuted dark:text-white/60 text-xs md:text-sm font-mono leading-relaxed max-w-md">
+                                    We build high-converting websites optimized for speed. Here is what creative teams and enterprise directors say about Rakesh Mali's code deliverables.
+                                </p>
+                                <div className="mt-8">
+                                    <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="px-5 py-3.5 bg-textDark text-white hover:bg-orangeAccent transition-colors text-xs font-mono font-bold uppercase rounded-xl inline-block tracking-wider">
+                                        Book Project With Us
+                                    </a>
+                                </div>
+                            </div>
+
+                            {/* Right Scroll Frame container */}
+                            <div className="lg:col-span-7 h-[380px] overflow-hidden relative border border-black/5 dark:border-white/5 bg-white dark:bg-[#0b0c10]/40 rounded-[2.5rem] p-6 shadow-inner">
+                                <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-lightBg to-transparent z-10 pointer-events-none"></div>
+                                <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-lightBg to-transparent z-10 pointer-events-none"></div>
+
+                                {/* Infinite Loop wrapper */}
+                                <div className="flex flex-col gap-6 animate-vertical-scroll">
+                                    {[...testimonials, ...testimonials].map((t, idx) => (
+                                        <div 
+                                            key={idx} 
+                                            className="relative border border-black/5 dark:border-white/5 bg-white dark:bg-[#0b0c10] p-8 rounded-3xl overflow-visible shadow-sm mt-6 min-h-[160px] flex flex-col justify-between"
+                                        >
+                                            {/* Avatar offset slightly outside the border */}
+                                            <img 
+                                                src={t.avatar} 
+                                                alt={t.author} 
+                                                className="absolute -top-6 left-6 w-12 h-12 rounded-full object-cover border-2 border-white shadow-md z-10" 
+                                            />
+                                            
+                                            <p className="text-textMuted dark:text-white/60 text-xs md:text-sm font-mono leading-relaxed mt-4 italic mb-4">
+                                                "{t.quote}"
+                                            </p>
+
+                                            <div className="flex items-center justify-between border-t border-black/5 dark:border-white/5 pt-3 text-[10px] font-mono">
+                                                <div>
+                                                    <strong className="text-textDark dark:text-white block">{t.author}</strong>
+                                                    <span className="text-textMuted dark:text-white/60 text-[9px] uppercase">{t.role}</span>
+                                                </div>
+                                                <div className="flex gap-0.5 text-amber-500 text-[9px]">
+                                                    {[...Array(t.rating)].map((_, i) => (
+                                                        <i key={i} className="fa-solid fa-star"></i>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    {/* --- FAQ Promo Block --- */}
+                    <section className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-t border-black/5 dark:border-white/5 text-left">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div className="lg:col-span-7">
+                                <h3 className="text-2xl md:text-4xl font-black font-display text-textDark dark:text-white mb-4">Have Questions about scopes or timelines?</h3>
+                                <p className="text-textMuted dark:text-white/60 text-xs font-mono max-w-xl">We work completely custom with milestone deliverables. Find full breakdowns, milestones, revisions, and support answers inside our FAQ dashboard.</p>
+                            </div>
+                            <div className="lg:col-span-5 flex lg:justify-end gap-4">
+                                <a href="services.html" className="px-6 py-3.5 bg-orangeAccent hover:bg-orangeHover text-white text-xs font-mono font-bold uppercase rounded-xl tracking-wider transition-colors shadow-md shadow-orangeAccent/10">
+                                    Check Services
+                                </a>
+                                <a href="contact.html" className="px-6 py-3.5 bg-textDark hover:bg-orangeAccent text-white text-xs font-mono font-bold uppercase rounded-xl tracking-wider transition-all">
+                                    Calendly Booking
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* --- Bottom CTA full width banner --- */}
+                    <section className="py-8 px-4 md:px-8 max-w-7xl mx-auto">
+                        <div className="relative rounded-[2.5rem] bg-gradient-to-r from-orangeAccent to-amber-500 p-8 md:p-16 text-white text-center shadow-xl shadow-orangeAccent/10 overflow-hidden">
+                            <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+                                <motion.h2 
+                                    initial={{ backgroundSize: "0% 100%" }}
+                                    whileInView={{ backgroundSize: "100% 100%" }}
+                                    transition={{ duration: 1.5, ease: "easeInOut" }}
+                                    className="text-3xl md:text-5xl lg:text-6xl font-black font-display tracking-tight leading-tight mb-8 bg-clip-text text-transparent bg-gradient-to-r from-white to-white bg-no-repeat"
+                                    style={{ 
+                                        backgroundImage: "linear-gradient(to right, white, white)",
+                                        WebkitTextFillColor: "transparent",
+                                        color: "rgba(255,255,255,0.15)",
+                                        WebkitTextStroke: "1px rgba(255,255,255,0.2)"
+                                    }}
+                                >
+                                    Ready to Elevate Your Digital Presence?
+                                </motion.h2>
+                                
+                                <motion.p 
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.8, delay: 0.5 }}
+                                    className="text-white/90 text-sm md:text-base font-mono max-w-3xl mx-auto leading-relaxed mb-10"
+                                >
+                                    We Transform Ideas Into Stunning Websites. Elevate your online presence with custom designs, seamless user experiences, and cutting-edge development crafted to captivate and convert. Partner with us to make your mark online.
+                                </motion.p>
+                                
+                                <div className="flex flex-wrap justify-center gap-4">
+                                    <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 bg-white dark:bg-[#0b0c10] text-orangeAccent hover:bg-white dark:bg-[#0b0c10]/95 text-xs font-mono font-bold uppercase rounded-xl tracking-wider transition-colors shadow-md">
+                                        Book Project
+                                    </a>
+                                    <a href="pricing.html" className="px-8 py-3.5 bg-textDark text-white hover:bg-black/90 text-xs font-mono font-bold uppercase rounded-xl tracking-wider transition-colors">
+                                        Choose your plan
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Header Banner */}
+                    <section className="relative pt-32 px-4 md:px-8 max-w-7xl mx-auto">
+                        <div className="text-left py-12 border-b border-black/5 dark:border-white/5">
+                            <span className="text-[10px] font-mono text-orangeAccent uppercase tracking-widest font-bold block mb-4">/Pricing Matrix</span>
+                            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black font-display text-textDark dark:text-white tracking-tight leading-none mb-6">
+                                Service Packages
+                            </h1>
+
+                            {/* Currency Switcher */}
+                            <div className="inline-flex bg-textDark/5 p-1 rounded-full border border-black/5 dark:border-white/5 mt-4">
+                                <button 
+                                    onClick={() => setCurrency('INR')}
+                                    className={`px-4 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase transition-all ${
+                                        currency === 'INR' ? 'bg-textDark text-white shadow-sm' : 'text-textMuted dark:text-white/60'
+                                    }`}
+                                >
+                                    ₹ INR
+                                </button>
+                                <button 
+                                    onClick={() => setCurrency('USD')}
+                                    className={`px-4 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase transition-all ${
+                                        currency === 'USD' ? 'bg-textDark text-white shadow-sm' : 'text-textMuted dark:text-white/60'
+                                    }`}
+                                >
+                                    $ USD
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Packages Grid */}
+                    <section className="py-16 px-4 md:px-8 max-w-7xl mx-auto text-left">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-16">
+                            
+                            {/* Starter */}
+                            <div className="bento-card p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-between hover:border-orangeAccent/50 min-h-[580px]">
+                                <div>
+                                    <span className="text-[9px] font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-2">Starter</span>
+                                    <h3 className="text-2xl font-bold font-display text-textDark dark:text-white mb-4 leading-none">Basic Package</h3>
+                                    <div className="text-4xl font-black font-display text-textDark dark:text-white mb-2">{format(4000, 50)}</div>
+                                    <span className="text-[10px] font-mono text-textMuted dark:text-white/60">3 Days Delivery | 2 Revisions</span>
+                                    
+                                    <p className="text-xs text-textMuted dark:text-white/60 font-mono leading-relaxed my-6 border-y border-black/5 dark:border-white/5 py-4">
+                                        Simple responsive website with clean design, perfect for personal or small business use.
+                                    </p>
+                                    
+                                    <ul className="space-y-3 mb-8">
+                                        {basicFeatures.map((f, i) => (
+                                            <li key={i} className="flex items-center gap-2 text-xs font-mono text-textMuted dark:text-white/60">
+                                                <i className="fa-solid fa-check text-orangeAccent text-[10px]" /> {f}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="w-full text-center py-4 bg-textDark hover:bg-orangeAccent text-white text-[10px] font-mono font-bold uppercase rounded-xl transition-colors block">
+                                    Book Project
+                                </a>
+                            </div>
+
+                            {/* Business */}
+                            <div className="bento-card p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-between border-orangeAccent/50 shadow-lg relative min-h-[580px]">
+                                <div className="absolute top-0 right-0 bg-orangeAccent text-white text-[8px] font-mono font-bold uppercase tracking-widest py-1.5 px-4 rounded-bl-xl shadow-md">
+                                    Highly Chosen
+                                </div>
+                                <div>
+                                    <span className="text-[9px] font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-2">Business</span>
+                                    <h3 className="text-2xl font-bold font-display text-textDark dark:text-white mb-4 leading-none">Standard Package</h3>
+                                    <div className="text-4xl font-black font-display text-textDark dark:text-white mb-2">{format(9000, 110)}</div>
+                                    <span className="text-[10px] font-mono text-textMuted dark:text-white/60">7 Days Delivery | 4 Revisions</span>
+                                    
+                                    <p className="text-xs text-textMuted dark:text-white/60 font-mono leading-relaxed my-6 border-y border-black/5 dark:border-white/5 py-4">
+                                        Full business website with custom layout design, contact forms, and content management integration.
+                                    </p>
+                                    
+                                    <ul className="space-y-3 mb-8">
+                                        {standardFeatures.map((f, i) => (
+                                            <li key={i} className="flex items-center gap-2 text-xs font-mono text-textMuted dark:text-white/60">
+                                                <i className="fa-solid fa-check text-orangeAccent text-[10px]" /> {f}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="w-full text-center py-4 bg-orangeAccent hover:bg-orangeHover text-white text-[10px] font-mono font-bold uppercase rounded-xl transition-colors block">
+                                    Book Project
+                                </a>
+                            </div>
+
+                            {/* Pro */}
+                            <div className="bento-card p-8 md:p-10 rounded-[2.5rem] flex flex-col justify-between hover:border-orangeAccent/50 min-h-[580px]">
+                                <div>
+                                    <span className="text-[9px] font-mono text-orangeAccent font-bold uppercase tracking-widest block mb-2">Pro</span>
+                                    <h3 className="text-2xl font-bold font-display text-textDark dark:text-white mb-4 leading-none">Premium Pro</h3>
+                                    <div className="text-4xl font-black font-display text-textDark dark:text-white mb-2">{format(14499, 175)}</div>
+                                    <span className="text-[10px] font-mono text-textMuted dark:text-white/60">10 Days Delivery | Unlimited Revisions</span>
+                                    
+                                    <p className="text-xs text-textMuted dark:text-white/60 font-mono leading-relaxed my-6 border-y border-black/5 dark:border-white/5 py-4">
+                                        Complete web solutions with advanced features, After Effects scroll transitions, and full database architectures.
+                                    </p>
+                                    
+                                    <ul className="space-y-3 mb-8">
+                                        {premiumFeatures.map((f, i) => (
+                                            <li key={i} className="flex items-center gap-2 text-xs font-mono text-textMuted dark:text-white/60">
+                                                <i className="fa-solid fa-check text-orangeAccent text-[10px]" /> {f}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <a href={window.CALENDLY_LINK} target="_blank" rel="noopener noreferrer" className="w-full text-center py-4 bg-textDark hover:bg-orangeAccent text-white text-[10px] font-mono font-bold uppercase rounded-xl transition-colors block">
+                                    Book Project
+                                </a>
+                            </div>
+
+                        </div>
+
+                        {/* Policies Columns */}
+{/* Policies Columns */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-mono text-xs">
+                            <div className="bento-card p-8 rounded-3xl border-l-4 border-l-orangeAccent">
+                                <h4 className="font-bold text-textDark dark:text-white uppercase mb-3"><i className="fa-solid fa-receipt text-orangeAccent mr-2"></i>Milestones Structure</h4>
+                                <p className="text-textMuted dark:text-white/60 leading-relaxed">
+                                    Agreements are processed via milestones: <strong className="text-textDark dark:text-white">20-40% advance payment</strong> upon signing scope agreements, <strong className="text-textDark dark:text-white">20-30%</strong> upon preview loop deliveries, and remaining balance on launch.
+                                </p>
+                            </div>
+                            <div className="bento-card p-8 rounded-3xl border-l-4 border-l-orangeAccent">
+                                <h4 className="font-bold text-textDark dark:text-white uppercase mb-3"><i className="fa-solid fa-screwdriver-wrench text-orangeAccent mr-2"></i>Post-Launch Handovers</h4>
+                                <p className="text-textMuted dark:text-white/60 leading-relaxed">
+                                    We deliver <strong className="text-textDark dark:text-white">15-45 days of free bug-fixing</strong>. Full ownership handovers, video training, and code documentation are shared upon project closing.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <Footer />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
